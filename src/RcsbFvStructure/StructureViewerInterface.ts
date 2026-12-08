@@ -34,13 +34,13 @@ export interface SaguaroRegionList extends SaguaroChain{
 }
 
 export interface StructureViewerInterface<R,L,S> extends StructureViewerPublicInterface<R,L>,ViewerCallbackManagerInterface {
-    init: (stateManager: RcsbFvStateInterface, args:S) => void;
+    init: (stateManager: RcsbFvStateInterface, args:S) => Promise<void>;
 }
 
 export interface StructureViewerPublicInterface<R,L> extends ViewerActionManagerInterface<R,L>{}
 
 export interface ViewerManagerFactoryInterface<R,L,S extends {}> {
-    getViewerManagerFactory(stateManager: RcsbFvStateInterface, args: S): {callbackManager:ViewerCallbackManagerInterface;actionManager:ViewerActionManagerInterface<R,L>};
+    getViewerManagerFactory(stateManager: RcsbFvStateInterface, args: S): Promise<{callbackManager:ViewerCallbackManagerInterface;actionManager:ViewerActionManagerInterface<R,L>}>;
 }
 
 export interface ViewerCallbackManagerInterface {

@@ -14,11 +14,11 @@ export class MolstarManagerFactory<P,L> implements ViewerManagerFactoryInterface
         this.getModelIdFromTrajectory = getModelIdFromTrajectory;
     }
 
-    public getViewerManagerFactory(stateManager: RcsbFvStateInterface, viewerParams: {viewerElement: string | HTMLElement, viewerProps: Partial<ViewerProps>}) {
+    public async getViewerManagerFactory(stateManager: RcsbFvStateInterface, viewerParams: {viewerElement: string | HTMLElement, viewerProps: Partial<ViewerProps>}) {
         const loadingFlag: DataContainer<boolean> = new DataContainer(false);
         const innerSelectionFlag: DataContainer<boolean> = new DataContainer(false);
         const innerReprChangeFlag: DataContainer<boolean> = new DataContainer(false);
-        const viewer = new Viewer(viewerParams.viewerElement, {
+        const viewer = await Viewer.create(viewerParams.viewerElement, {
             ...viewerParams.viewerProps,
             layoutShowControls:false,
             layoutShowSequence: true,

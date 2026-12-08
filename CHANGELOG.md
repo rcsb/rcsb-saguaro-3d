@@ -2,6 +2,16 @@
 
 [Semantic Versioning](https://semver.org/)
 
+## [5.0.0]  - 2026-12-08
+
+### Dependency update
+- rcsb-molstar v3.0.0
+
+### Breaking changes
+- `StructureViewerInterface.init` now returns `Promise<void>`
+- `ViewerManagerFactoryInterface.getViewerManagerFactory` now returns a `Promise`
+  - `MolstarManagerFactory` creates the viewer with the async `Viewer.create` (the `Viewer` constructor is private in rcsb-molstar v3)
+
 ## [4.3.2]  - 2026-10-12
 
 ### Dependency update

@@ -22,8 +22,8 @@ export class StructureViewer<R,L,S extends {}> implements StructureViewerInterfa
         this.structureViewerManagerFactory = structureViewerManagerFactory;
     }
 
-    public init( stateManager: RcsbFvStateInterface, args:S): void {
-        const {actionManager,callbackManager} = this.structureViewerManagerFactory.getViewerManagerFactory(stateManager, args);
+    public async init( stateManager: RcsbFvStateInterface, args:S): Promise<void> {
+        const {actionManager,callbackManager} = await this.structureViewerManagerFactory.getViewerManagerFactory(stateManager, args);
         this.actionManager = actionManager;
         this.callbackManager = callbackManager;
 
